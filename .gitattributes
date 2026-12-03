@@ -1,0 +1,5 @@
+# Preserve the original bytes of archived files for SHA-256 verification.
+code/** -text
+data/** -text
+docs/** -text
+paper/** -text

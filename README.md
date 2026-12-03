@@ -22,7 +22,7 @@ The uploaded manuscript, its complete LaTeX source package, and the original sup
 | `code/revision_minimal_20261030/` | Added evaluation and aggregation scripts, configuration, frozen protocol, environment record, and source hashes. |
 | `code/tools/` | Portable numerical reproduction and verification script. |
 | `code/manuscript_assets/scripts/` | Manuscript table and figure generation scripts. |
-| `code/lewm_snapshot/` | Partial LeWorldModel source snapshot with its original README and MIT license. |
+| `code/lewm_snapshot/` | Partial LeWorldModel source snapshot with its original README and MIT license. See the [illustrated upstream README at the recorded model revision](https://github.com/lucas-maes/le-wm/blob/ca231f9f9d9ab041034b6d05e90b6e04bd6cff82/README.md). |
 | `code/requirements-*.txt` | Numerical analysis and figure-generation dependencies. |
 | `data/` | Four non-image replay-array exports, source and cache manifests, replay inventory, and package inventory. |
 | `data/revision_minimal_20261030/` | Nine-checkpoint latent and physical reports, fitted ridge decoders, assignment audit, summaries, and completion records. |
