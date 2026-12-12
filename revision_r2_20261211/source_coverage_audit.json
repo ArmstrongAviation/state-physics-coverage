@@ -1,0 +1,70 @@
+{
+  "state": {
+    "total_window_records": 384,
+    "distinct_source_episodes": 128,
+    "distinct_group_dynamical_starts": 191,
+    "distinct_window_dynamical_starts": 382,
+    "group_reuse_multiplicity_hist": {
+      "1": 190,
+      "2": 1
+    },
+    "mean_group_reuse_multiplicity": 1.0052356020942408,
+    "unique_block0_std_m": [
+      0.06910195201635361,
+      0.16049319505691528,
+      0.08463804423809052
+    ],
+    "unique_block0_trace_var_m2": 0.03769674524664879,
+    "unique_eff0_trace_var_m2": 0.03540719300508499,
+    "unique_state0_mean_nn_dist_m": 0.04897749051451683,
+    "all_windows_action_norm_mean": 0.8605372905731201,
+    "all_windows_action_norm_std": 0.40027034282684326,
+    "unique_action_trace_var": 0.8655716776847839,
+    "contact_frame_fraction": 0.46236830949783325
+  },
+  "paired": {
+    "total_window_records": 384,
+    "distinct_source_episodes": 64,
+    "distinct_group_dynamical_starts": 64,
+    "distinct_window_dynamical_starts": 128,
+    "group_reuse_multiplicity_hist": {
+      "3": 64
+    },
+    "mean_group_reuse_multiplicity": 3.0,
+    "unique_block0_std_m": [
+      0.07258732616901398,
+      0.15931358933448792,
+      0.08711554855108261
+    ],
+    "unique_block0_trace_var_m2": 0.03823886066675186,
+    "unique_eff0_trace_var_m2": 0.037356290966272354,
+    "unique_state0_mean_nn_dist_m": 0.06954701244831085,
+    "all_windows_action_norm_mean": 0.8656211495399475,
+    "all_windows_action_norm_std": 0.40308263897895813,
+    "unique_action_trace_var": 0.8711215257644653,
+    "contact_frame_fraction": 0.4819908142089844
+  },
+  "unpaired": {
+    "total_window_records": 384,
+    "distinct_source_episodes": 128,
+    "distinct_group_dynamical_starts": 191,
+    "distinct_window_dynamical_starts": 382,
+    "group_reuse_multiplicity_hist": {
+      "1": 190,
+      "2": 1
+    },
+    "mean_group_reuse_multiplicity": 1.0052356020942408,
+    "unique_block0_std_m": [
+      0.06887730211019516,
+      0.16026009619235992,
+      0.08628914505243301
+    ],
+    "unique_block0_trace_var_m2": 0.037873201072216034,
+    "unique_eff0_trace_var_m2": 0.03539841249585152,
+    "unique_state0_mean_nn_dist_m": 0.047640226781368256,
+    "all_windows_action_norm_mean": 0.8605374097824097,
+    "all_windows_action_norm_std": 0.40027034282684326,
+    "unique_action_trace_var": 0.8655692338943481,
+    "contact_frame_fraction": 0.4609331786632538
+  }
+}

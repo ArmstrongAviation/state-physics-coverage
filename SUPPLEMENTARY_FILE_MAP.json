@@ -1,7 +1,10 @@
 {
-  "description": "Original ZIP paths mapped to the separated repository layout. All 140 archived files are byte-for-byte unchanged. Original relative paths can be restored by extracting the preserved ZIP.",
+  "description": "The files section maps the 140 members of the original supplementary ZIP to their repository paths. The revision_files section covers the published December 2026 numerical files. Sizes are in bytes and hashes are SHA-256.",
   "original_zip_sha256": "6a0d8c77f03c75cba086dc29eac599a2c4a1e7e2994658ccbe2db74ab3fe7046",
-  "paper_sha256": "a67dc245b97fd89170796327e4fc635176c85f84473b49400659975ff65bb90b",
+  "paper_sha256": "b9204bde48e9dc9334a0374d633c2ff18ae9a7a18222199919ec319e20e94af5",
+  "paper_source_zip_sha256": "dfe0af7146ab1099ff4e9d00e3499c6c5a3baeb8055c8ffa0443e19999cdad21",
+  "revision_supplementary_zip_sha256": "7079e6a4cd0fdaf77935dd4dfa59beb1ea174b66f2bbdb6166a07a49a5ca5e67",
+  "revision_supplementary_zip_url": "https://github.com/ArmstrongAviation/state-physics-coverage/releases/download/r2-data-20261212/Supplementary_Materials.zip",
   "files": {
     "DATA_DICTIONARY.txt": {
       "repository_path": "docs/DATA_DICTIONARY.txt",
@@ -702,6 +705,60 @@
       "repository_path": "docs/verification_report.json",
       "sha256": "484268523e56bdce8fc195edfe6fa481e75b8a2fd15d71c2900f6d0a487fa508",
       "size_bytes": 671
+    }
+  },
+  "revision_files": {
+    "revision_r2_20261211/README_Supplement.md": {
+      "size_bytes": 3936,
+      "sha256": "92ea3b6a8983eb098766260b2e7361cab90ee898ec7f2ca8b9bcabfd8413b007"
+    },
+    "revision_r2_20261211/d10_single_factor_summary.json": {
+      "size_bytes": 17415,
+      "sha256": "6fc4de92dc78fed5e231b38fe2de58461aee498f4d3f966f15c66f1d2a612344"
+    },
+    "revision_r2_20261211/data_audit_d12.json": {
+      "size_bytes": 2289,
+      "sha256": "f7175ad6d6ed6935e2c2fa5a0f4c7503409aa6e51ce45d9bee9093ec4a147977"
+    },
+    "revision_r2_20261211/data_audit_d13.json": {
+      "size_bytes": 2289,
+      "sha256": "dff3376abec9ac4be6546644247f19f72a5b50d48952407612f328ef773983d4"
+    },
+    "revision_r2_20261211/per_group_20_md.json": {
+      "size_bytes": 452103,
+      "sha256": "5c0232d1a7fb888d168975dbabfbe1ca446c9f0726d3fef1b2cb428994587e1d"
+    },
+    "revision_r2_20261211/per_seed_20_md.json": {
+      "size_bytes": 15924,
+      "sha256": "15ca6a07974eaf1b405de76a1b41eb0d86bb5dba7e67ca10dd49105fd8405a49"
+    },
+    "revision_r2_20261211/per_seed_md.csv": {
+      "size_bytes": 4045,
+      "sha256": "41e2151f925974582db01a075a6aaca4d90e5a576bc0d9ca0fea2924ed878d86"
+    },
+    "revision_r2_20261211/per_seed_md.md": {
+      "size_bytes": 2941,
+      "sha256": "34b1bb93831413984f6608b9054506cafc334e03096d71a571b351e8de155d57"
+    },
+    "revision_r2_20261211/r2_summary.json": {
+      "size_bytes": 447312,
+      "sha256": "a78b68a0554e6644470ac6e371b27619706eaa408823d539dc9ce6565fc1e549"
+    },
+    "revision_r2_20261211/reproduce_r2_tables.py": {
+      "size_bytes": 3496,
+      "sha256": "c9dfb277d97ab1af56251e54105ea2a15cabc25c05e60c1b980de941999cb31d"
+    },
+    "revision_r2_20261211/run_r2_cpu.py": {
+      "size_bytes": 24614,
+      "sha256": "8818722c33d1f3cd39e4f962a8550a9acd7790336a607c855cf17fe5bce32027"
+    },
+    "revision_r2_20261211/source_coverage_audit.json": {
+      "size_bytes": 2385,
+      "sha256": "1d067a1167e7f3996d4f4da8ba855218262564383e821f24a32fc1a514ab30d4"
+    },
+    "revision_r2_20261211/unpaired_3partitions_summary.json": {
+      "size_bytes": 90428,
+      "sha256": "dc602caf620355ed3c71dac76d0e614669eec174034b91b96f4c31f1d8300eb0"
     }
   }
 }

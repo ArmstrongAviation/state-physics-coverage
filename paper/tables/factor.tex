@@ -1,16 +1,18 @@
 \begin{table*}[t]
 \centering
-\caption{Exploratory strict-split single-factor ablation on MD. Factor policies use 96 source groups and 384 window records each, with two training seeds. The common state reference has three seeds and raw rollout MSE $1.4101\pm0.0092$. Differences are factor minus state, with seed-and-group 95\% intervals recomputed from saved per-group outputs. Standardized and physical-decoder results were not measured for these factor checkpoints.}
+\caption{Exploratory strict-split single-factor ablation on MD (96 source groups, 384 window records, two training seeds each), \rev{extended with coordinate scale, scale-adjusted latent metrics, and common physical-decoder evaluations}. Differences in brackets are factor minus the three-seed state reference (raw rollout MSE 1.4101, standardized 1.4103, target-var.-norm. 1.4961, cosine 0.9101, ridge block 14.87 cm, MLP block 15.81 cm).}
 \label{tab:factor}
 \footnotesize
-\setlength{\tabcolsep}{5pt}
+\setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.12}
-\begin{tabular}{lrrrc}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
 \toprule
-Factor policy & Source groups & Seeds & Raw rollout MSE & Difference [95\% interval] \\
+Factor policy & \revbox{Coord. std} & Raw rollout MSE & \revbox{Target-var.-norm. MSE} & \revbox{Rollout cosine} & \revbox{Ridge block (cm)} & \revbox{MLP block (cm)} \\
 \midrule
-Nominal + M & 96 & 2 & $1.2955\pm0.0303$ & $-0.1146$ $[-0.1522,-0.0750]$ \\
-Nominal + D & 96 & 2 & $1.4155\pm0.0069$ & $+0.0054$ $[-0.0223,+0.0323]$ \\
+Nominal + M & \revbox{$0.9710$} & $1.2955$ $[-0.1522,-0.0750]$ & \revbox{$1.4650$ $[-0.0698,+0.0076]$} & \revbox{$0.9429$ $[+0.0179,+0.0491]$} & \revbox{$16.85$ $[-0.58,+4.83]$} & \revbox{$16.29$ $[-1.60,+2.82]$} \\
+Nominal + D & \revbox{$0.9872$} & $1.4155$ $[-0.0223,+0.0323]$ & \revbox{$1.4796$ $[-0.0499,+0.0164]$} & \revbox{$0.9172$ $[-0.0079,+0.0238]$} & \revbox{$14.92$ $[-1.40,+1.47]$} & \revbox{$15.16$ $[-2.20,+0.84]$} \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table*}

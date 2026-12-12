@@ -1,17 +1,19 @@
 \begin{table*}[t]
 \centering
-\caption{Principal training policies. N: nominal; M: mass and inertia multiplied by four; D: two-raw-action-step delay. All use 384 window records and 10,000 updates. Distinct source keys count episode/start pairs; distinct window identities also include condition and raw window start.}
+\caption{Principal training policies and \rev{source-coverage statistics}. N: nominal; M: mass and inertia multiplied by four; D: two-raw-action-step delay. All policies use 384 window records and 10,000 updates. \rev{Reuse multiplicity is the mean number of training groups per distinct (episode, start) source key; NN dist. is the mean nearest-neighbor Euclidean distance among unique 6-D initial (block + end-effector) window states.}}
 \label{tab:data}
 \footnotesize
-\setlength{\tabcolsep}{5pt}
+\setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.12}
-\begin{tabular}{lrrrrrr}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}
 \toprule
-Policy & Source records & Source keys & Episodes & N/M/D windows & Window records & Window identities \\
+Policy & Source keys & Episodes & N/M/D windows & Window ids & \revbox{Reuse mult.} & \revbox{Block0 var ($\text{m}^2$)} & \revbox{NN dist. (cm)} & \revbox{Action norm} & \revbox{Contact frac.} \\
 \midrule
-State (S) & 192 & 191 & 128 & 384/0/0 & 384 & 382 \\
-Paired (P) & 64 & 64 & 64 & 128/128/128 & 384 & 384 \\
-Unpaired (U) & 192 & 191 & 128 & 128/128/128 & 384 & 382 \\
+State (S) & 191 & 128 & 384/0/0 & 382 & \revbox{$1.01\times$} & \revbox{0.0377} & \revbox{4.90} & \revbox{$0.861\pm0.400$} & \revbox{0.462} \\
+Paired (P) & 64 & 64 & 128/128/128 & 384 & \revbox{$3.00\times$} & \revbox{0.0382} & \revbox{6.95} & \revbox{$0.866\pm0.403$} & \revbox{0.482} \\
+Unpaired (U) & 191 & 128 & 128/128/128 & 382 & \revbox{$1.01\times$} & \revbox{0.0379} & \revbox{4.76} & \revbox{$0.861\pm0.400$} & \revbox{0.461} \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table*}

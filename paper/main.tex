@@ -16,9 +16,25 @@
 \usepackage{needspace}
 \usepackage{tabularx}
 \usepackage{array}
+\usepackage{xcolor}
+\usepackage{soul}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \setlength{\emergencystretch}{1em}
-% Corresponding email supplied by the author.
+
+% Revision highlight toggle: set \highlightrevtrue for Highlighted PDF, \highlightrevfalse for Clean PDF.
+\newif\ifhighlightrev
+\highlightrevfalse
+\sethlcolor{yellow}
+\soulregister\cite7
+\soulregister\ref7
+\soulregister\eqref7
+\soulregister\emph7
+\soulregister\code7
+\soulregister\url7
+\newcommand{\rev}[1]{\ifhighlightrev\hl{#1}\else#1\fi}
+\newcommand{\revbox}[1]{\ifhighlightrev\begingroup\setlength{\fboxsep}{1pt}\colorbox{yellow}{#1}\endgroup\else#1\fi}
+\newcommand{\revmath}[1]{\ifhighlightrev\begingroup\setlength{\fboxsep}{1pt}\colorbox{yellow}{$\displaystyle #1$}\endgroup\else#1\fi}
+
 % Submission layout: omit the template's unassigned publication metadata.
 \makeatletter
 \newcommand{\accesssubmissionfooters}{%
@@ -40,7 +56,6 @@
 \pagestyle{headings}
 \setcounter{dbltopnumber}{3}
 \renewcommand{\dbltopfraction}{0.85}
-% Preserve the original citation commands while using IEEE numeric citations.
 \newcommand{\citep}{\cite}
 \newcommand{\code}[1]{{\fontfamily{pcr}\fontseries{m}\selectfont #1}}
 
@@ -48,7 +63,7 @@
 \history{}
 \doi{}
 
-\title{State and Physics Coverage for Visual World Models: A Fixed-Budget Empirical Study}
+\title{\rev{State and Physics Coverage for LeWorldModel on OGBench Cube: A Fixed-Budget Empirical Study}}
 \author{\uppercase{Yanfei Liu}\authorrefmark{1},
 \uppercase{Liangzhong Lin}\authorrefmark{1},
 \uppercase{Zhiying Cao}\authorrefmark{1},\\
@@ -59,11 +74,11 @@
 \address[3]{Beijing Normal-Hong Kong Baptist University, Zhuhai, China}
 \corresp{Corresponding author: Weichang Li (e-mail: aumax@mail.scut.edu.cn).}
 \markboth
-{Liu \headeretal: State and Physics Coverage}
-{Liu \headeretal: State and Physics Coverage}
+{Liu \headeretal: \rev{State and Physics Coverage for LeWorldModel on OGBench Cube}}
+{Liu \headeretal: \rev{State and Physics Coverage for LeWorldModel on OGBench Cube}}
 
 \begin{abstract}
-Training data for visual world models can allocate a fixed budget to additional trajectory sources or to repeated sources under different physical conditions. We compare nominal state coverage, paired physics coverage, and an unpaired physics mixture using a fixed LeWorldModel implementation on OGBench Cube. Each policy uses 384 training-window records and 10,000 optimizer updates, with three training seeds and 64 source-episode-disjoint test groups. The held-out condition combines familiar mass and actuator-delay settings. Paired collection reduces raw free-running latent mean squared error by 3.45\% relative to the unpaired mixture; a bootstrap interval resampling training seeds and paired test episodes excludes zero. The unpaired mixture does not clearly improve over nominal state coverage. However, the paired advantage over the state baseline does not persist after coordinate standardization, and rollout cosine error is higher. A common train-only linear-decoder evaluation gives mean block-position errors of 14.87, 15.91, and 15.28 cm for state, paired, and unpaired policies, respectively, without an established paired-policy improvement. A source audit also distinguishes 384 window records from distinct dynamical sources. The results support a metric-dependent effect of collection policy on latent prediction, rather than a general advantage in physical dynamics or control. Because pairing changes source-state and action reuse, the comparison does not isolate pair correspondence at fixed unique-state coverage.
+\rev{At a fixed training budget, visual world models can use more trajectory sources or revisit the same sources under different physical conditions.} We compare nominal state coverage, paired physics coverage, and an unpaired physics mixture using a fixed LeWorldModel implementation on OGBench Cube. Each policy uses 384 training-window records and 10,000 optimizer updates, with three training seeds and 64 source-episode-disjoint test groups. \rev{The test combines mass and actuator-delay settings seen separately by the physics-diverse policies. Paired collection reduces raw free-running latent mean squared error by 3.45\% relative to the primary unpaired partition and 3.39\% relative to nominal state coverage. Bootstrap intervals resampling seeds and test groups exclude zero for both contrasts. Across three independent partitions (nine unpaired models), paired error is 3.21\% below the pooled unpaired mean. The unpaired mixture shows no clear improvement over state coverage. On common calibration data, paired models have 4.3\% lower latent coordinate variance than state-coverage models. The paired advantage over state coverage disappears under target-variance normalization or per-coordinate standardization, and rollout cosine error is higher. All three policies have greater raw rollout error than the constant calibration-mean baseline. With both linear ridge and nonlinear multilayer perceptron decoders, paired collection has higher teacher-forced block-position error than either alternative and no established free-running advantage. Policy rankings thus depend on the metric at this budget. Because paired collection reuses 64 source episodes while the other policies use 128, the comparison cannot isolate pairing from source reuse.}
 \end{abstract}
 \begin{keywords}
 Data collection, latent dynamics, physical simulation, representation evaluation, visual world models.

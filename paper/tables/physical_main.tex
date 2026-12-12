@@ -1,18 +1,26 @@
 \begin{table*}[t]
 \centering
-\caption{Physical position errors on strict held-out MD, in centimeters (mean $\pm$ sample seed standard deviation; three models per policy). All entries use 64 test groups and the same 18 future frames. Observed-latent decoding measures readout error without dynamics prediction. True-state persistence has privileged initial simulator position and is only a reference.}
+\caption{Physical position errors on strict held-out MD, in centimeters (mean $\pm$ sample seed standard deviation; three models per policy), \rev{comparing the linear ridge decoder with a nonlinear two-layer MLP probe fitted on the same nominal calibration set}. All entries average 64 test groups and 18 future frames. \rev{Seed-and-group 95\% intervals for observed, teacher-forced, and free-running contrasts appear in Table~\ref{tab:contrasts}.} True-state persistence uses privileged initial simulator position as a reference.}
 \label{tab:physical}
 \footnotesize
-\setlength{\tabcolsep}{5pt}
+\setlength{\tabcolsep}{4.5pt}
 \renewcommand{\arraystretch}{1.12}
 \begin{tabular}{lrrrrrr}
 \toprule
-Prediction / reference & \multicolumn{3}{c}{Block position} & \multicolumn{3}{c}{End-effector position} \\ & S & P & U & S & P & U \\
+Prediction / reference & \multicolumn{3}{c}{Block position (cm)} & \multicolumn{3}{c}{End-effector position (cm)} \\ & S & P & U & S & P & U \\
 \midrule
+\multicolumn{7}{l}{\emph{Linear ridge decoder} \revbox{(nominal validation $R^2$: 0.552 S, 0.550 P, 0.543 U)}} \\
 Observed future latent & $11.51\pm0.30$ & $11.78\pm0.52$ & $11.58\pm0.08$ & $10.85\pm0.36$ & $11.06\pm0.50$ & $10.94\pm0.17$ \\
 Teacher-forced prediction & $11.44\pm0.19$ & $12.23\pm0.36$ & $11.57\pm0.08$ & $10.86\pm0.31$ & $11.54\pm0.36$ & $11.03\pm0.21$ \\
 Free-running prediction & $14.87\pm0.36$ & $15.91\pm0.87$ & $15.28\pm1.27$ & $14.41\pm0.32$ & $15.27\pm1.01$ & $14.77\pm1.26$ \\
 Decoded-state persistence & $16.66\pm0.39$ & $17.29\pm0.33$ & $17.32\pm0.50$ & $16.89\pm0.58$ & $17.38\pm0.41$ & $17.45\pm0.32$ \\
+\midrule
+\multicolumn{7}{l}{\revbox{\emph{Nonlinear two-layer MLP probe} (nominal validation $R^2$: 0.640 S, 0.613 P, 0.640 U)}} \\
+\revbox{Observed future latent} & \revbox{$9.57\pm0.30$} & \revbox{$10.02\pm0.41$} & \revbox{$9.71\pm0.25$} & \revbox{$8.91\pm0.38$} & \revbox{$9.39\pm0.34$} & \revbox{$9.08\pm0.17$} \\
+\revbox{Teacher-forced prediction} & \revbox{$10.20\pm0.23$} & \revbox{$11.18\pm0.45$} & \revbox{$10.23\pm0.09$} & \revbox{$9.70\pm0.25$} & \revbox{$10.68\pm0.41$} & \revbox{$9.82\pm0.17$} \\
+\revbox{Free-running prediction} & \revbox{$15.81\pm0.34$} & \revbox{$16.16\pm1.13$} & \revbox{$16.45\pm1.34$} & \revbox{$15.30\pm0.43$} & \revbox{$15.60\pm1.21$} & \revbox{$16.11\pm1.42$} \\
+\revbox{Decoded-state persistence} & \revbox{$15.98\pm0.27$} & \revbox{$16.85\pm0.28$} & \revbox{$16.52\pm0.24$} & \revbox{$16.43\pm0.04$} & \revbox{$17.01\pm0.51$} & \revbox{$16.76\pm0.16$} \\
+\midrule
 True-state persistence & $13.46\pm0.00$ & $13.46\pm0.00$ & $13.46\pm0.00$ & $15.25\pm0.00$ & $15.25\pm0.00$ & $15.25\pm0.00$ \\
 \bottomrule
 \end{tabular}

@@ -1,14 +1,15 @@
-# State and Physics Coverage for Visual World Models
+# State and Physics Coverage for LeWorldModel on OGBench Cube
 
-Supplementary code and numerical data for **State and Physics Coverage for Visual World Models: A Fixed-Budget Empirical Study**.
+Supplementary code and numerical data for **State and Physics Coverage for LeWorldModel on OGBench Cube: A Fixed-Budget Empirical Study**.
 
-The uploaded manuscript, its complete LaTeX source package, and the original supplementary archive are included. The archive's 140 files are also extracted and organized below into code, data/results, and documentation. Their contents are unchanged; `SUPPLEMENTARY_FILE_MAP.json` records every original path, repository path, file size, and SHA-256 hash.
+The December 2026 supplement includes per-seed summaries and per-group results for 20 evaluated models. The accompanying CPU script recomputes selected comparisons on held-out mass plus delay. The original supplementary archive is also available for reproducing the earlier analysis.
 
 ## Paper and downloads
 
 - [Manuscript (PDF)](paper/ieee_access_2.pdf)
 - [Manuscript LaTeX source](paper/main.tex) and [source ZIP](paper/ieee_access_2.zip)
 - [Manuscript build instructions](paper/BUILD_README.txt)
+- [December 2026 numerical supplement (ZIP)](https://github.com/ArmstrongAviation/state-physics-coverage/releases/download/r2-data-20261212/Supplementary_Materials.zip) and [guide to the revised analyses](revision_r2_20261211/README_Supplement.md)
 - [Original supplementary code and data (ZIP)](archive/IEEE_Access_Supplementary_Code_Data.zip)
 - [Original supplementary README](docs/README.txt)
 - [Data dictionary](docs/DATA_DICTIONARY.txt)
@@ -18,6 +19,7 @@ The uploaded manuscript, its complete LaTeX source package, and the original sup
 
 | Folder | Contents |
 | --- | --- |
+| `revision_r2_20261211/` | Per-seed and per-group results for 20 models, partition and coverage audits, and the CPU table-check script. |
 | `code/original_code/` | Original training, latent evaluation, simulation, cache-building, and source-audit scripts. |
 | `code/revision_minimal_20261030/` | Added evaluation and aggregation scripts, configuration, frozen protocol, environment record, and source hashes. |
 | `code/tools/` | Portable numerical reproduction and verification script. |
@@ -30,21 +32,32 @@ The uploaded manuscript, its complete LaTeX source package, and the original sup
 | `data/historical_reports/` | Earlier ablation, sampling, scaling, control, and audit reports. |
 | `data/manuscript_assets/` | Archived report inputs, generated figures, and table sources. |
 | `docs/` | Original supplementary documentation, integrity manifest, and archived verification report. |
-| `paper/` | Uploaded manuscript PDF, complete LaTeX sources, figures, tables, author images, template/font assets, and original source ZIP. |
+| `paper/` | Revised manuscript PDF, corresponding source ZIP and editable LaTeX files, figures, tables, author images, and template/font assets. |
 | `archive/` | Unmodified original supplementary ZIP. |
 
 ## Build the manuscript
 
-The author-provided `ieee_access_2.zip` (2026-10-31) is preserved unchanged in `paper/`; its 76 files are also extracted there byte for byte. From the repository root, build with a normal TeX Live or MiKTeX installation:
+The revised source ZIP in `paper/` contains 75 build inputs. Each file is also available there at its original relative path. From the repository root, use a TeX Live or MiKTeX installation.
 
 ```bash
 cd paper
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-Keep `latexmkrc` enabled: it adds the bundled `template/` classes, bibliography style, and font assets to the TeX search paths. On Overleaf, upload the source ZIP, choose `main.tex` as the main document, and use pdfLaTeX. See [BUILD_README.txt](paper/BUILD_README.txt) for dependencies and source-version notes.
+Keep `latexmkrc` enabled so TeX can find the classes, bibliography style and fonts in `template/`. On Overleaf, upload the source ZIP, choose `main.tex` as the main document and use pdfLaTeX. See the [build notes](paper/BUILD_README.txt).
 
-## Reproduce the numerical results
+## Recompute selected revised results
+
+Run the following commands from the repository root.
+
+```bash
+python -m pip install -r code/requirements-analysis.txt
+python revision_r2_20261211/reproduce_r2_tables.py
+```
+
+The script reads the saved results for 64 held-out groups per model. It prints selected latent and physical contrasts in Table IV, pooled three-partition contrasts and hierarchical intervals in Table VI, and raw rollout errors and contrasts for the two single-factor policies in Table VIII. The [supplement guide](revision_r2_20261211/README_Supplement.md) lists the endpoints.
+
+## Reproduce the original numerical package
 
 The extracted `code/` and `data/` folders make the materials easy to browse separately. The original scripts use the archive's relative paths. **Run the following commands from the repository root to restore that original layout in a separate working folder before running them.** Python 3.10 or later is required.
 
@@ -57,20 +70,20 @@ python tools/reproduce_and_verify.py
 
 The portable verifier reaggregates the nine models over four test conditions with the original 10,000-replicate bootstrap, compares the results with the manuscript reference, checks non-image replay data, and writes `verification_report.json`. This is CPU-only numerical postprocessing; it does not train models or run visual inference.
 
-To rebuild manuscript tables and figures, run these commands inside the same `reproduction/` folder:
+To rebuild the tables and figures from the original package, run these commands inside the same `reproduction/` folder.
 
 ```bash
 python -m pip install -r requirements-figures.txt
 python manuscript_assets/scripts/build_tables_figures.py
 ```
 
-The original `MANIFEST_SHA256.json` is preserved in `docs/` and inside the ZIP. Its paths refer to the original archive layout. For the separated repository layout, consult [SUPPLEMENTARY_FILE_MAP.json](SUPPLEMENTARY_FILE_MAP.json).
+The original `MANIFEST_SHA256.json` is preserved in `docs/` and inside the ZIP. Its paths refer to the original archive layout. [SUPPLEMENTARY_FILE_MAP.json](SUPPLEMENTARY_FILE_MAP.json) maps the original 140 files and records SHA-256 checksums for the current paper, source ZIP, revised supplement ZIP, and revised numerical files.
 
 ## Scope and limitations
 
-This supplement supports numerical reaggregation, manuscript table/figure reconstruction, and source/replay auditing. It includes original experiment scripts for inspection.
+The numerical packages support reaggregation from saved outputs and source/replay auditing. A separate release is planned for the nine principal ViT-tiny checkpoints (three state, three paired, and three original unpaired models). Re-evaluating those models from images also requires the matching RGB replays and evaluation code. Additional partitions and single-factor runs use separate checkpoints.
 
-The source expert HDF5, full rendered replay HDF5 files with RGB images, world-model checkpoint weights, and intermediate latent trajectories are **not included**. The four full rendered replay files occupy approximately 550 MB in total. The `.npz` replay exports contain states and actions without images; the fitted ridge-decoder parameters are not world-model weights. See the [data dictionary](docs/DATA_DICTIONARY.txt) and [full experiment requirements](docs/FULL_EXPERIMENT_REQUIREMENTS.txt) for details.
+The four simulator exports in `data/` provide state and action arrays. Their corresponding RGB replay files occupy approximately 550 MB in total. For replay generation and retraining, consult the [data dictionary](docs/DATA_DICTIONARY.txt) and [full experiment requirements](docs/FULL_EXPERIMENT_REQUIREMENTS.txt). The fitted ridge-decoder parameters are provided for the physical readout.
 
 Archived training and visual evaluation launchers retain historical server paths and require additional inputs and environment configuration. The partial LeWorldModel snapshot is not a complete upstream checkout. The original supplementary documentation does not claim public availability of the omitted artifacts.
 
