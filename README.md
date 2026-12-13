@@ -9,7 +9,8 @@ The December 2026 supplement includes per-seed summaries and per-group results f
 - [Manuscript (PDF)](paper/ieee_access_2.pdf)
 - [Manuscript LaTeX source](paper/main.tex) and [source ZIP](paper/ieee_access_2.zip)
 - [Manuscript build instructions](paper/BUILD_README.txt)
-- [December 2026 numerical supplement (ZIP)](https://github.com/ArmstrongAviation/state-physics-coverage/releases/download/r2-data-20261212/Supplementary_Materials.zip) and [guide to the revised analyses](revision_r2_20261211/README_Supplement.md)
+- [December 2026 numerical supplement (ZIP)](https://github.com/ArmstrongAviation/state-physics-coverage/releases/download/r2-data-20261212/Supplementary_Materials_20261213.zip) and [guide to the revised analyses](revision_r2_20261211/README_Supplement.md)
+- [Nine principal ViT-tiny checkpoints](https://github.com/ArmstrongAviation/state-physics-coverage/releases/tag/r2-checkpoints-20261212)
 - [Original supplementary code and data (ZIP)](archive/IEEE_Access_Supplementary_Code_Data.zip)
 - [Original supplementary README](docs/README.txt)
 - [Data dictionary](docs/DATA_DICTIONARY.txt)
@@ -81,7 +82,7 @@ The original `MANIFEST_SHA256.json` is preserved in `docs/` and inside the ZIP. 
 
 ## Scope and limitations
 
-The numerical packages support reaggregation from saved outputs and source/replay auditing. A separate release is planned for the nine principal ViT-tiny checkpoints (three state, three paired, and three original unpaired models). Re-evaluating those models from images also requires the matching RGB replays and evaluation code. Additional partitions and single-factor runs use separate checkpoints.
+The numerical packages support reaggregation from saved outputs and source/replay auditing. The checkpoint release contains three state, three paired, and three original unpaired models. Re-evaluating those models from images also requires the matching RGB replays and evaluation code. Additional partitions and single-factor runs use separate checkpoints.
 
 The four simulator exports in `data/` provide state and action arrays. Their corresponding RGB replay files occupy approximately 550 MB in total. For replay generation and retraining, consult the [data dictionary](docs/DATA_DICTIONARY.txt) and [full experiment requirements](docs/FULL_EXPERIMENT_REQUIREMENTS.txt). The fitted ridge-decoder parameters are provided for the physical readout.
 

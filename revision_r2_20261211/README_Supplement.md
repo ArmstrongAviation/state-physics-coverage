@@ -24,7 +24,7 @@ Run this command from `revision_r2_20261211/` with NumPy installed. It reads `pe
 
 ## Checkpoint availability
 
-The numerical checks above use saved per-group results for all 20 models. Image-based re-evaluation of the nine principal models requires their checkpoints, matching RGB replay inputs, and the evaluation code. We plan to publish those nine checkpoints in a separate GitHub release.
+The numerical checks above use saved per-group results for all 20 models. Image-based re-evaluation of the nine principal models requires their checkpoints, matching RGB replay inputs, and the evaluation code. Download the nine principal ViT-tiny checkpoints from the [checkpoint release](https://github.com/ArmstrongAviation/state-physics-coverage/releases/tag/r2-checkpoints-20261212). The archive covers three state, three paired, and three original unpaired models. The fourth state seed, additional partitions, and single-factor runs use separate checkpoints. For principal-model inference, place the weights under `exp5b_runs/<tag>/weights_final.pt` in the data-study checkout and follow the [archived environment and replay requirements](../docs/FULL_EXPERIMENT_REQUIREMENTS.txt). The historical `run_r2_cpu.py` launcher defaults to all 14 tags, including five outside this release.
 
 ## Development Notes Moved from Main Manuscript Appendix A
 1. **Temporal-sampling diagnostic** (2,000 windows from 200 training episodes, 20,000 updates, shared disjoint probe episodes):

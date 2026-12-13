@@ -1,10 +1,10 @@
 {
   "description": "The files section maps the 140 members of the original supplementary ZIP to their repository paths. The revision_files section covers the published December 2026 numerical files. Sizes are in bytes and hashes are SHA-256.",
   "original_zip_sha256": "6a0d8c77f03c75cba086dc29eac599a2c4a1e7e2994658ccbe2db74ab3fe7046",
-  "paper_sha256": "b9204bde48e9dc9334a0374d633c2ff18ae9a7a18222199919ec319e20e94af5",
-  "paper_source_zip_sha256": "dfe0af7146ab1099ff4e9d00e3499c6c5a3baeb8055c8ffa0443e19999cdad21",
-  "revision_supplementary_zip_sha256": "7079e6a4cd0fdaf77935dd4dfa59beb1ea174b66f2bbdb6166a07a49a5ca5e67",
-  "revision_supplementary_zip_url": "https://github.com/ArmstrongAviation/state-physics-coverage/releases/download/r2-data-20261212/Supplementary_Materials.zip",
+  "paper_sha256": "7171626035583cdfb173ae59d40cd2999af24abd1f9001c973cf29eb463885e0",
+  "paper_source_zip_sha256": "86ba57cbb549d698830f869543d02ac00bf06c84ff0ee71e7938d749f298e8cc",
+  "revision_supplementary_zip_sha256": "ce9c0645d9ab64e10b13ac5a04294870559910117f69b659c131b22a82570b37",
+  "revision_supplementary_zip_url": "https://github.com/ArmstrongAviation/state-physics-coverage/releases/download/r2-data-20261212/Supplementary_Materials_20261213.zip",
   "files": {
     "DATA_DICTIONARY.txt": {
       "repository_path": "docs/DATA_DICTIONARY.txt",
@@ -709,8 +709,8 @@
   },
   "revision_files": {
     "revision_r2_20261211/README_Supplement.md": {
-      "size_bytes": 3936,
-      "sha256": "92ea3b6a8983eb098766260b2e7361cab90ee898ec7f2ca8b9bcabfd8413b007"
+      "size_bytes": 4544,
+      "sha256": "42e581ec90ed3c7a2e11b563cae2135620cc96da206cb64313d0aa595c9d937a"
     },
     "revision_r2_20261211/d10_single_factor_summary.json": {
       "size_bytes": 17415,
@@ -760,5 +760,7 @@
       "size_bytes": 90428,
       "sha256": "dc602caf620355ed3c71dac76d0e614669eec174034b91b96f4c31f1d8300eb0"
     }
-  }
+  },
+  "checkpoint_archive_url": "https://github.com/ArmstrongAviation/state-physics-coverage/releases/download/r2-checkpoints-20261212/principal_9_checkpoints.tar.gz",
+  "checkpoint_archive_sha256": "5a76397d31aed2cfc6c227699d4c74fb0bee3d69831a7e49a57bdf5005e1d7be"
 }
